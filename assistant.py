@@ -3,6 +3,7 @@ import anthropic
 
 
 def create_client():
+    """Create and return an Anthropic client using the ANTHROPIC_API_KEY env var."""
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise ValueError("ANTHROPIC_API_KEY environment variable not set")
@@ -10,6 +11,7 @@ def create_client():
 
 
 def chat(client, history, user_message):
+    """Send a message, append both turns to history, and return the assistant's reply."""
     history.append({"role": "user", "content": user_message})
     response = client.messages.create(
         model="claude-sonnet-5",
